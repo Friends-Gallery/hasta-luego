@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasta Luego · Mexická oáza v Jesenici</title>
+  <meta name="description" content="Hasta Luego – první ojedinělé místo v ČR. Oáza klidu, tacos, birria a ty nejlepší drinky. Na Kocandě 47, Jesenice.">
+  <meta name="theme-color" content="#0b0708">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b0708'/%3E%3Cpath d='M22 18c4-6 10-6 12-2 10 2 14 14 10 26-3 9-12 12-18 10 8-4 12-10 10-20-1-6-6-9-14-14z' fill='%23ff2d3d'/%3E%3Cpath d='M31 16c-1-5 2-8 6-8' stroke='%233ddc97' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Outline&family=Karla:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Přeskočit na obsah</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="Hasta Luego – úvod">
+      <span class="nav__logo">HASTA<svg class="chili" viewBox="0 0 40 60" aria-hidden="true"><use href="#chili"/></svg>LUEGO</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Hlavní navigace">
+      <a href="#oaza" data-i18n="nav.oasis">Oáza</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#club" data-i18n="nav.club">El Club</a>
+      <a href="#fiesta" data-i18n="nav.fiesta">Fiesty</a>
+      <a href="#rezervace" data-i18n="nav.book">Rezervace</a>
+      <a href="#visit" data-i18n="nav.visit">Kde nás najdete</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label="Jazyk / Language">
+        <button type="button" class="lang__btn is-active" data-lang="cs" aria-pressed="true">CZ</button>
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--neon btn--sm nav__cta" href="#rezervace" data-i18n="cta.call">Rezervovat</a>
+      <button type="button" class="nav__burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__sky" aria-hidden="true"><div class="stars" data-speed="0.15"></div><div class="moon" data-speed="0.35"></div></div>
+
+      <!-- string lights -->
+      <svg class="lights" data-speed="0.25" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 20 Q 360 150 720 40 T 1460 30" fill="none" stroke="#2a1e1a" stroke-width="2"/>
+        <g class="bulbs" id="bulbs"></g>
+      </svg>
+
+      <!-- papel picado -->
+      <div class="picado" aria-hidden="true" id="picado"></div>
+
+      <div class="hero__inner" id="heroInner">
+        <p class="status" id="openStatus" role="status" hidden><span class="status__dot"></span><span class="status__text"></span></p>
+        <p class="hero__kicker"><span class="script" data-i18n="hero.hola">¡Hola, amigos!</span></p>
+
+        <h1 class="sign" id="hero-title" aria-label="Hasta Luego">
+          <span class="sign__frame">
+            <span class="sign__word">HAST<span class="flicker">A</span></span>
+            <svg class="sign__chili" viewBox="0 0 40 60" aria-hidden="true"><use href="#chili"/></svg>
+            <span class="sign__word">LU<span class="flicker flicker--slow">E</span>GO</span>
+          </span>
+        </h1>
+
+        <p class="hero__lead" data-i18n="hero.lead">První ojedinělé místo v ČR. Oáza klidu, písek pod nohama a ty nejlepší tacos a drinky v Jesenici.</p>
+
+        <div class="hero__ctas">
+          <a class="btn btn--neon" href="#menu" data-i18n="cta.menu">Prohlédnout menu</a>
+          <a class="btn btn--ghost" href="https://www.foodora.cz/restaurant/fwxh/hasta-luego-fwxh" target="_blank" rel="noopener" data-i18n="cta.order">Objednat rozvoz</a>
+        </div>
+
+        <ul class="hero__facts" role="list">
+          <li><strong>4,5★</strong> <span data-i18n="facts.rating">39 hodnocení · foodora</span></li>
+          <li><strong data-i18n="facts.beach">Pláž</strong> <span data-i18n="facts.beachSub">s lehátky a slunečníky</span></li>
+          <li><strong>Jesenice</strong> <span data-i18n="facts.near">kousek od Prahy</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__ground" aria-hidden="true" data-speed="0.12">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <!-- saguaro left -->
+          <path class="cactus" d="M160 220 V70 q0-22 22-22 t22 22 V220 Z M160 130 h-30 q-16 0-16-16 V80 q0-12 12-12 t12 12 v26 h22 Z M204 110 h30 V72 q0-12 12-12 t12 12 v38 q0 18-18 18 h-36 Z"/>
+          <!-- agave right -->
+          <path class="cactus" d="M1240 220 q-10-70 -60-110 q50 30 70 90 q0-80 30-130 q-10 70 0 130 q30-70 80-95 q-45 45 -55 115 Z"/>
+          <path class="dune dune--back" d="M0 170 Q 300 120 620 160 T 1440 140 V220 H0 Z"/>
+          <path class="dune" d="M0 190 Q 420 150 820 190 T 1440 180 V220 H0 Z"/>
+        </svg>
+      </div>
+
+      <a class="scroll-cue" href="#ticker" aria-label="Posunout dolů"><span></span></a>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" id="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>TACOS</span><i>✦</i><span>BIRRIA</span><i>✦</i><span>GRINGAS</span><i>✦</i><span>GUACAMOLE</span><i>✦</i><span>CHURROS</span><i>✦</i><span>CORONA</span><i>✦</i><span>JARRITOS</span><i>✦</i><span>PROSECCO</span><i>✦</i>
+        <span>TACOS</span><i>✦</i><span>BIRRIA</span><i>✦</i><span>GRINGAS</span><i>✦</i><span>GUACAMOLE</span><i>✦</i><span>CHURROS</span><i>✦</i><span>CORONA</span><i>✦</i><span>JARRITOS</span><i>✦</i><span>PROSECCO</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ OASIS ============ -->
+    <section class="oasis section" id="oaza" aria-labelledby="oasis-title">
+      <div class="container oasis__grid">
+        <div class="oasis__copy reveal" data-reveal="left">
+          <p class="eyebrow" data-i18n="oasis.eyebrow">Oáza klidu</p>
+          <h2 class="h2" id="oasis-title" data-i18n-html="oasis.title">Mexiko<br><span class="outline">bez letenky.</span></h2>
+          <p data-i18n="oasis.p1">Zujte boty, zabořte nohy do písku a nechte Prahu za zády. U nás najdete pláž s lehátky, stíny slunečníků, dřevěné terasy a bar, kde se míchají margarity až do západu slunce.</p>
+          <p data-i18n="oasis.p2">Ve dne klidná oáza, večer světýlka, oheň a fiesta. Hasta luego, stres.</p>
+        </div>
+
+        <div class="postcards">
+          <figure class="postcard postcard--a reveal">
+            <img src="img/terasa-slunecniky.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Terasa Hasta Luego se slunečníky, dřevěnými stoly a pískem za slunečného dne" data-i18n-alt="pc.beachAlt">
+            <figcaption><b data-i18n="pc.beach">La Playa</b><span data-i18n="pc.beachSub">Slunečníky, písek a dřevěné stoly</span></figcaption>
+          </figure>
+          <figure class="postcard postcard--b reveal">
+            <img src="img/zahrada-plachty.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Zahrada se stínícími plachtami, světýlky a lavicemi" data-i18n-alt="pc.gardenAlt">
+            <figcaption><b data-i18n="pc.fire">La Terraza</b><span data-i18n="pc.fireSub">Plachty, světýlka a dlouhé stoly</span></figcaption>
+          </figure>
+          <figure class="postcard postcard--c reveal">
+            <img src="img/tacos-nachos.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Tacos, nachos s pico de gallo a čepované pivo na dřevěném stole" data-i18n-alt="pc.foodAlt">
+            <figcaption><b data-i18n="pc.drink">La Comida</b><span data-i18n="pc.drinkSub">Tacos, nachos a čepované</span><small class="credit">Foto: Reetta P. · Google Maps</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="menu section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu__head reveal">
+          <p class="eyebrow" data-i18n="menu.eyebrow">La Carta</p>
+          <h2 class="h2" id="menu-title" data-i18n-html="menu.title">Co se <span class="neon-text">griluje</span> dnes</h2>
+          <p class="menu__sub" data-i18n="menu.sub">Poctivé mexické tacos, birria z trhaného hovězího a gringas přímo z grilu. Ceny v Kč.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Kategorie menu" id="menuTabs"></div>
+        <div class="menu__panel" id="menuPanel" role="tabpanel" tabindex="0"></div>
+
+        <div class="menu__order reveal">
+          <figure class="polaroid">
+            <img src="img/taco-ryba.jpg" width="629" height="1400" loading="lazy" decoding="async" alt="Rybí tacos se zelím, ředkvičkou a limetkou na břidlicovém prkénku" data-i18n-alt="menu.photoAlt">
+            <figcaption class="credit">Foto: ales4159 · Google Maps</figcaption>
+          </figure>
+          <p data-i18n="menu.order">Máte chuť doma? Rozvážíme přes foodora.</p>
+          <a class="btn btn--neon" href="https://www.foodora.cz/restaurant/fwxh/hasta-luego-fwxh" target="_blank" rel="noopener" data-i18n="cta.order">Objednat rozvoz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BIRRIA FEATURE ============ -->
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="feature__marquee" aria-hidden="true" data-scroll-x="-0.35">BIRRIA · BIRRIA · BIRRIA · BIRRIA · BIRRIA ·</div>
+      <div class="container feature__grid">
+        <div class="feature__art reveal" data-reveal="zoom" aria-hidden="true">
+          <svg viewBox="0 0 320 260" data-scroll-rotate="12">
+            <defs>
+              <radialGradient id="gSteam" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g class="steam"><ellipse cx="120" cy="60" rx="22" ry="40" fill="url(#gSteam)"/><ellipse cx="170" cy="50" rx="18" ry="36" fill="url(#gSteam)"/><ellipse cx="215" cy="64" rx="20" ry="38" fill="url(#gSteam)"/></g>
+            <!-- consommé bowl -->
+            <ellipse cx="250" cy="200" rx="58" ry="18" fill="#2a1410"/>
+            <path d="M192 196 q58 70 116 0z" fill="#ff2d3d"/>
+            <ellipse cx="250" cy="196" rx="54" ry="14" fill="#a8241b"/>
+            <ellipse cx="236" cy="193" rx="10" ry="3" fill="#ffb347" opacity=".7"/>
+            <!-- tacos -->
+            <g transform="translate(40 120)">
+              <path d="M0 80 a90 90 0 0 1 180 0z" fill="#f0a43a"/>
+              <path d="M12 80 a78 78 0 0 1 156 0" fill="none" stroke="#c97a1e" stroke-width="4" stroke-dasharray="3 9"/>
+              <path d="M20 60 q30-30 70-28 q40 0 70 26 q-70 -6 -140 2z" fill="#7a2a1c"/>
+              <g fill="#3ddc97"><circle cx="50" cy="48" r="5"/><circle cx="90" cy="38" r="5"/><circle cx="128" cy="46" r="5"/></g>
+              <g fill="#fff6e6"><rect x="64" y="42" width="10" height="5" rx="2"/><rect x="108" y="40" width="10" height="5" rx="2"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="feature__copy reveal">
+          <p class="eyebrow" data-i18n="feature.eyebrow">Hvězda podniku</p>
+          <h2 class="h2" id="feature-title" data-i18n-html="feature.title">Birria <span class="outline">Speciale</span></h2>
+          <p data-i18n="feature.p">Trhané hovězí, roztavený sýr, karamelizovaná cibulka a koriandr. Tortillu namočte do vývaru a pak už jen zavřete oči.</p>
+          <p class="price-tag"><span>240</span> Kč</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ RITUALS (weekly habit) ============ -->
+    <section class="rituals section" id="rituales" aria-labelledby="rituals-title">
+      <div class="container">
+        <div class="rituals__head reveal">
+          <p class="eyebrow" data-i18n="rit.eyebrow">Los rituales</p>
+          <h2 class="h2" id="rituals-title" data-i18n-html="rit.title">Váš týden <span class="neon-text">u nás</span></h2>
+          <p class="rituals__sub" data-i18n="rit.sub">Najděte si svůj den. Stálí hosté vědí, kdy přijít.</p>
+        </div>
+
+        <div class="countdown reveal" id="hhCountdown" role="status" aria-live="polite">
+          <span class="countdown__label" data-i18n="rit.cdLabel">Další happy hours za</span>
+          <span class="countdown__time" id="hhTime">–</span>
+        </div>
+
+        <ol class="week" role="list">
+          <li class="day day--off" data-day="1"><span class="day__name" data-i18n="d.mon">Pondělí</span><b data-i18n="rit.mon">Siesta</b><small data-i18n="rit.monP">Zavřeno, nabíráme síly</small></li>
+          <li class="day day--hot" data-day="2"><span class="day__name" data-i18n="d.tue">Úterý</span><b>Happy hours</b><small data-i18n="rit.hh">14:00 – 16:00</small></li>
+          <li class="day day--hot" data-day="3"><span class="day__name" data-i18n="d.wed">Středa</span><b>Happy hours</b><small data-i18n="rit.hh">14:00 – 16:00</small></li>
+          <li class="day" data-day="4"><span class="day__name" data-i18n="d.thu">Čtvrtek</span><b data-i18n="rit.thu">Taco &amp; pivo</b><small data-i18n="rit.thuP">Po práci rovnou na terasu</small></li>
+          <li class="day day--star" data-day="5"><span class="day__name" data-i18n="d.fri">Pátek</span><b>Viernes de fiesta</b><small data-i18n="rit.friP">Hudba a drinky do 22:00</small></li>
+          <li class="day" data-day="6"><span class="day__name" data-i18n="d.sat">Sobota</span><b data-i18n="rit.sat">Den na pláži</b><small data-i18n="rit.satP">Lehátko, písek, margarita</small></li>
+          <li class="day day--star" data-day="0"><span class="day__name" data-i18n="d.sun">Neděle</span><b>Domingo de birria</b><small data-i18n="rit.sunP">Rodinný oběd s vývarem</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ LOYALTY CLUB ============ -->
+    <section class="club section" id="club" aria-labelledby="club-title">
+      <div class="container club__grid">
+        <div class="passport-wrap reveal" data-reveal="flip">
+          <div class="passport" id="passport" aria-label="Taco Pasaporte: každé desáté taco zdarma" role="img" data-i18n-label="club.cardLabel">
+            <div class="passport__top">
+              <span class="passport__brand">HASTA<svg class="chili" viewBox="0 0 40 60" aria-hidden="true"><use href="#chili"/></svg>LUEGO</span>
+              <span class="passport__title">Taco Pasaporte</span>
+            </div>
+            <div class="stamps" id="stamps"></div>
+            <p class="passport__foot" data-i18n="club.cardFoot">Za každé taco razítko. Desáté je na nás.</p>
+          </div>
+        </div>
+
+        <div class="club__copy">
+          <p class="eyebrow reveal" data-i18n="club.eyebrow">El Club Hasta Luego</p>
+          <h2 class="h2 reveal" id="club-title" data-i18n-html="club.title">Staňte se <span class="outline">amigo.</span></h2>
+          <ul class="perks" role="list">
+            <li class="reveal"><span class="perk__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 12c0-4 2-7 5-7s5 3 5 7M5 12c0 4 3 7 7 7s7-3 7-7"/></svg></span><div><b data-i18n="club.p1">Každé 10. taco zdarma</b><span data-i18n="club.p1s">Razítko za každé taco, desáté je na nás.</span></div></li>
+            <li class="reveal"><span class="perk__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2 6h20v4H2zM12 6v14M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0"/></svg></span><div><b data-i18n="club.p2">Churros k narozeninám</b><span data-i18n="club.p2s">V týdnu vašich narozenin dezert zdarma.</span></div></li>
+            <li class="reveal"><span class="perk__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div><b data-i18n="club.p3">Fiesty dřív než ostatní</b><span data-i18n="club.p3s">Pozvánky a rezervace stolů s předstihem.</span></div></li>
+          </ul>
+
+          <form class="signup reveal" id="signup" novalidate>
+            <div class="field">
+              <label for="su-name" data-i18n="club.name">Jméno</label>
+              <input id="su-name" name="name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="su-email" data-i18n="club.email">E-mail</label>
+              <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="su-email-err">
+              <p class="field__err" id="su-email-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="su-month" data-i18n="club.month">Měsíc narozenin (nepovinné)</label>
+              <select id="su-month" name="month"><option value="">–</option></select>
+            </div>
+            <label class="consent"><input type="checkbox" id="su-consent" required aria-describedby="su-consent-err"> <span data-i18n="club.consent">Souhlasím se zasíláním novinek. Odhlásit se můžu kdykoli.</span></label>
+            <p class="field__err" id="su-consent-err" role="alert"></p>
+            <button class="btn btn--neon" type="submit" data-i18n="club.cta">Chci do klubu</button>
+            <p class="signup__ok" id="signupOk" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIESTA ============ -->
+    <section class="fiesta section" id="fiesta" aria-labelledby="fiesta-title">
+      <div class="container">
+        <div class="fiesta__head reveal">
+          <p class="eyebrow" data-i18n="fiesta.eyebrow">Fiestas</p>
+          <h2 class="h2" id="fiesta-title" data-i18n="fiesta.title">Oslavte to po mexicku</h2>
+        </div>
+        <div class="fiesta__grid">
+          <article class="ticket reveal">
+            <span class="ticket__no">01</span>
+            <h3 data-i18n="fiesta.c1">Narozeniny & oslavy</h3>
+            <p data-i18n="fiesta.c1p">Piñata, prosecco a tacos pro celou partu. Pláž si zamluvte jen pro sebe.</p>
+          </article>
+          <article class="ticket reveal">
+            <span class="ticket__no">02</span>
+            <h3 data-i18n="fiesta.c2">Firemní akce</h3>
+            <p data-i18n="fiesta.c2p">Teambuilding u ohně místo zasedačky. Připravíme catering i bar.</p>
+          </article>
+          <article class="ticket reveal">
+            <span class="ticket__no">03</span>
+            <h3 data-i18n="fiesta.c3">Tematické večery</h3>
+            <p data-i18n="fiesta.c3p">Jako naše „Adiós Verano“, velká mexická zavíračka sezóny. Sledujte Facebook, ať vám nic neuteče.</p>
+          </article>
+        </div>
+        <div class="fiesta__cta reveal">
+          <a class="btn btn--neon" href="#rezervace" data-i18n="cta.book">Rezervovat online</a>
+          <a class="btn btn--ghost" href="tel:+420603252512"><span data-i18n="cta.callFull">Zavolejte nám</span> · 603 252 512</a>
+          
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ RESERVATION ============ -->
+    <section class="book section" id="rezervace" aria-labelledby="book-title">
+      <div class="container book__grid">
+        <div class="book__intro">
+          <p class="eyebrow reveal" data-i18n="book.eyebrow">¡Reserva tu mesa!</p>
+          <h2 class="h2 reveal" id="book-title" data-i18n-html="book.title">Rezervujte <span class="outline">stůl.</span></h2>
+          <p class="reveal" data-i18n="book.lead">Vyberte den a čas. Do pár hodin vám rezervaci potvrdíme SMS nebo telefonem.</p>
+          <ul class="book__facts reveal" role="list">
+            <li data-i18n="book.f1">Út – So 11:30 – 22:00, Ne 12:00 – 21:30</li>
+            <li data-i18n="book.f2">Poslední rezervace 20:30 (kuchyně do 21:00)</li>
+            <li data-i18n="book.f3">Skupiny nad 12 osob a soukromé akce raději telefonicky</li>
+          </ul>
+          <a class="book__phone reveal" href="tel:+420603252512"><span data-i18n="book.prefer">Raději voláte?</span> <b>603 252 512</b></a>
+        </div>
+
+        <form class="booking reveal" id="booking" novalidate>
+          <fieldset class="bk-step">
+            <legend><span class="bk-num">1</span> <span data-i18n="book.when">Kdy?</span></legend>
+            <div class="chips" id="bkQuick" role="group" aria-label="Rychlá volba dne"></div>
+            <div class="bk-row">
+              <div class="field">
+                <label for="bk-date" data-i18n="book.date">Datum</label>
+                <input id="bk-date" name="date" type="date" required aria-describedby="bk-date-err">
+                <p class="field__err" id="bk-date-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bk-guests" data-i18n="book.guests">Počet hostů</label>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" data-step="-1" aria-label="Méně hostů">−</button>
+                  <input id="bk-guests" name="guests" type="number" min="1" max="12" value="2" inputmode="numeric" required>
+                  <button type="button" class="stepper__btn" data-step="1" aria-label="Více hostů">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label" id="bk-time-lbl" data-i18n="book.time">Čas</span>
+              <div class="slots" id="bkSlots" role="radiogroup" aria-labelledby="bk-time-lbl" aria-describedby="bk-time-err"></div>
+              <p class="field__err" id="bk-time-err" role="alert"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="bk-step">
+            <legend><span class="bk-num">2</span> <span data-i18n="book.where">Kam a proč?</span></legend>
+            <div class="chips" role="radiogroup" aria-label="Místo">
+              <label class="chip"><input type="radio" name="area" value="any" checked><span data-i18n="book.aAny">Kdekoli</span></label>
+              <label class="chip"><input type="radio" name="area" value="terrace"><span data-i18n="book.aTerrace">Terasa</span></label>
+              <label class="chip"><input type="radio" name="area" value="beach"><span data-i18n="book.aBeach">Pláž</span></label>
+            </div>
+            <div class="chips" role="radiogroup" aria-label="Příležitost">
+              <label class="chip"><input type="radio" name="occasion" value="visit" checked><span data-i18n="book.oVisit">Jen tak</span></label>
+              <label class="chip"><input type="radio" name="occasion" value="birthday"><span data-i18n="book.oBday">Narozeniny</span></label>
+              <label class="chip"><input type="radio" name="occasion" value="date"><span data-i18n="book.oDate">Rande</span></label>
+              <label class="chip"><input type="radio" name="occasion" value="company"><span data-i18n="book.oWork">Firemní</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="bk-step">
+            <legend><span class="bk-num">3</span> <span data-i18n="book.who">Kdo?</span></legend>
+            <div class="bk-row">
+              <div class="field">
+                <label for="bk-name" data-i18n="book.name">Jméno a příjmení</label>
+                <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+                <p class="field__err" id="bk-name-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bk-phone" data-i18n="book.phone">Telefon</label>
+                <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+420 …" required aria-describedby="bk-phone-err">
+                <p class="field__err" id="bk-phone-err" role="alert"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-note" data-i18n="book.note">Poznámka (nepovinné)</label>
+              <textarea id="bk-note" name="note" rows="2" data-i18n-ph="book.notePh" placeholder="Dětská židlička, alergie, dort…"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="booking__bar">
+            <p class="booking__summary" id="bkSummary" aria-live="polite"></p>
+            <button class="btn btn--neon" type="submit" data-i18n="book.cta">Odeslat rezervaci</button>
+          </div>
+          <div class="booking__ok" id="bkOk" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="proof-title" data-i18n="proof.title">Co o nás říkají čísla</h2>
+        <ul class="stats" role="list">
+          <li class="reveal"><span class="stat__num"><span data-count="4.5" data-decimals="1">4,5</span>★</span><span class="stat__lbl" data-i18n="proof.rating">průměr na Google</span></li>
+          <li class="reveal"><span class="stat__num" data-count="39">39</span><span class="stat__lbl" data-i18n="proof.reviews">recenzí hostů</span></li>
+          <li class="reveal"><span class="stat__num" data-count="163">163</span><span class="stat__lbl" data-i18n="proof.fans">fanoušků na Facebooku</span></li>
+          <li class="reveal"><span class="stat__num" data-count="6">6</span><span class="stat__lbl" data-i18n="proof.tacos">druhů tacos</span></li>
+        </ul>
+        <div class="proof__ask reveal">
+          <p data-i18n-html="proof.ask">Byli jste u nás? <strong>Napište nám recenzi.</strong> Každá hvězdička pomáhá malému podniku růst.</p>
+          <div class="proof__ctas">
+            <a class="btn btn--neon" href="https://www.google.com/maps/place/Hasta+Luego/@49.9705311,14.5395642,17z/data=!4m6!3m5!1s0x470b8f0022a2e349:0xb4bf347bc1a48582!8m2!3d49.9705311!4d14.5395642!16s%2Fg%2F11nqyhsqbx" target="_blank" rel="noopener" data-i18n="proof.cta">Ohodnotit na Google</a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/p/Hasta-Luego-61591096455306/" target="_blank" rel="noopener" data-i18n="proof.fb">Sledovat na Facebooku</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
+      <div class="container visit__grid">
+        <div class="visit__card reveal">
+          <p class="eyebrow" data-i18n="visit.eyebrow">¿Dónde?</p>
+          <h2 class="h2" id="visit-title" data-i18n="visit.title">Kde nás najdete</h2>
+          <dl class="visit__list">
+            <div><dt data-i18n="visit.address">Adresa</dt><dd>Na Kocandě 47<br>252 42 Jesenice u Prahy</dd></div>
+            <div><dt data-i18n="visit.phone">Telefon</dt><dd><a href="tel:+420603252512">603 252 512</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:jan.smid89@seznam.cz">jan.smid89@seznam.cz</a></dd></div>
+            <div><dt data-i18n="visit.hours">Otevřeno</dt><dd>
+              <table class="hours" id="hours">
+                <tbody>
+                  <tr data-day="2"><th scope="row" data-i18n="d.tue">Úterý</th><td>11:30 – 22:00</td></tr>
+                  <tr data-day="3"><th scope="row" data-i18n="d.wed">Středa</th><td>11:30 – 22:00</td></tr>
+                  <tr data-day="4"><th scope="row" data-i18n="d.thu">Čtvrtek</th><td>11:30 – 22:00</td></tr>
+                  <tr data-day="5"><th scope="row" data-i18n="d.fri">Pátek</th><td>11:30 – 22:00</td></tr>
+                  <tr data-day="6"><th scope="row" data-i18n="d.sat">Sobota</th><td>11:30 – 22:00</td></tr>
+                  <tr data-day="0"><th scope="row" data-i18n="d.sun">Neděle</th><td>12:00 – 21:30</td></tr>
+                  <tr data-day="1"><th scope="row" data-i18n="d.mon">Pondělí</th><td data-i18n="d.closed">Zavřeno</td></tr>
+                </tbody>
+              </table>
+              <p class="hours__note"><span data-i18n="visit.kitchen">Kuchyně vaří do 21:00</span><br><strong class="happy" data-i18n="visit.happy">Happy hours: út a st 14:00 – 16:00</strong></p>
+            </dd></div>
+          </dl>
+          <div class="visit__ctas">
+            <a class="btn btn--neon" href="https://www.google.com/maps/place/Hasta+Luego/@49.9705311,14.5395642,17z/data=!4m6!3m5!1s0x470b8f0022a2e349:0xb4bf347bc1a48582!8m2!3d49.9705311!4d14.5395642!16s%2Fg%2F11nqyhsqbx" target="_blank" rel="noopener" data-i18n="cta.route">Navigovat</a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/p/Hasta-Luego-61591096455306/" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+        <div class="map reveal" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <rect width="400" height="400" fill="#140d0f"/>
+            <g stroke="#2b1f21" stroke-width="14" fill="none" stroke-linecap="round">
+              <path d="M-10 120 Q 160 150 410 90"/><path d="M90 -10 Q 130 200 60 410"/><path d="M-10 300 Q 220 260 410 330"/><path d="M280 -10 Q 250 180 330 410"/>
+            </g>
+            <g stroke="#3a2a2c" stroke-width="3" fill="none" stroke-dasharray="2 10"><path d="M-10 210 Q 200 200 410 220"/></g>
+            <text x="18" y="112" fill="#6b5558" font-family="Karla" font-size="12">PRAHA ↑</text>
+            <circle cx="210" cy="205" r="60" fill="#ff2d3d" opacity=".08" class="ping"/>
+            <circle cx="210" cy="205" r="34" fill="#ff2d3d" opacity=".15"/>
+            <g transform="translate(192 160)"><path d="M18 0 C 6 0 0 10 0 18 C 0 32 18 48 18 48 C 18 48 36 32 36 18 C 36 10 30 0 18 0Z" fill="#ff2d3d"/><circle cx="18" cy="18" r="7" fill="#0b0708"/></g>
+          </svg>
+          <span class="map__label">Na Kocandě 47</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="picado picado--footer" aria-hidden="true" id="picado2"></div>
+    <p class="footer__big"><span class="script">Hasta luego,</span> <span class="neon-text">amigo.</span></p>
+    <p class="footer__small">© 2026 Hasta Luego · Na Kocandě 47, Jesenice · <a href="tel:+420603252512">603 252 512</a></p>
+  </footer>
+
+
+  <!-- ============ MOBILE ACTION BAR ============ -->
+  <nav class="actionbar" id="actionbar" aria-label="Rychlé akce">
+    <a href="#rezervace"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span data-i18n="bar.book">Rezervace</span></a>
+    <a href="tel:+420603252512"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="bar.call">Zavolat</span></a>
+    <a href="https://www.google.com/maps/place/Hasta+Luego/@49.9705311,14.5395642,17z/data=!4m6!3m5!1s0x470b8f0022a2e349:0xb4bf347bc1a48582!8m2!3d49.9705311!4d14.5395642!16s%2Fg%2F11nqyhsqbx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="bar.route">Navigovat</span></a>
+    <a class="actionbar__main" href="https://www.foodora.cz/restaurant/fwxh/hasta-luego-fwxh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/></svg><span data-i18n="bar.order">Rozvoz</span></a>
+  </nav>
+
+  <!-- shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="chili" viewBox="0 0 40 60">
+        <path d="M14 14 C 20 10 30 12 32 22 C 34 34 26 48 8 56 C 18 46 20 36 18 28 C 17 22 15 18 14 14Z" fill="currentColor"/>
+        <path d="M20 13 C 20 7 24 4 30 4" stroke="#3ddc97" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M14 15 C 18 11 24 11 27 14" stroke="#3ddc97" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <linearGradient id="gSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".6" stop-color="#ffb347"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+    </defs>
+  </svg>
+
+  <script src="app.js"></script>
+</body>
+</html>
